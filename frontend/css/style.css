@@ -1,0 +1,368 @@
+/* -- Design tokens -- */
+:root {
+  --bg-primary: #050505;
+  --bg-surface: #0e0e0e;
+  --bg-elevated: #1a1a1a;
+  --text-primary: #c8c8c8;
+  --text-secondary: #6b6b6b;
+  --text-muted: #333333;
+  --border-color: #1f1f1f;
+  --node-path: #e0e0e0;
+  --node-neighbor: #444444;
+  --edge-path: #808080;
+  --edge-neighbor: #1a1a1a;
+  --focus-ring: #555555;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+}
+
+/* -- Reset -- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 1px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* ==============================
+   Search Bar
+   ============================== */
+#search-bar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  padding: 12px 20px;
+  border-radius: 6px;
+}
+
+.search-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.search-group label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper input {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  padding: 8px 12px;
+  width: 220px;
+  border-radius: 4px;
+  transition: border-color 0.2s;
+}
+
+.input-wrapper input::placeholder {
+  color: var(--text-muted);
+}
+
+.input-wrapper input:focus {
+  border-color: var(--focus-ring);
+  outline: none;
+}
+
+.separator {
+  color: var(--text-muted);
+  font-size: 18px;
+  align-self: center;
+  padding-bottom: 2px;
+}
+
+#find-btn {
+  background: transparent;
+  border: 1px solid var(--text-secondary);
+  color: var(--text-primary);
+  padding: 8px 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: border-color 0.2s;
+  white-space: nowrap;
+}
+
+#find-btn:hover {
+  border-color: var(--text-primary);
+}
+
+#find-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   Suggestions Dropdown
+   ============================== */
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  list-style: none;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-top: 4px;
+  z-index: 110;
+}
+
+.suggestions li {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: background 0.1s, color 0.1s;
+}
+
+.suggestions li:hover,
+.suggestions li.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.suggestion-desc {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ==============================
+   Path Info
+   ============================== */
+#path-info {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  transition: opacity 0.3s;
+  white-space: nowrap;
+}
+
+#path-info .dot-sep {
+  margin: 0 8px;
+  color: var(--text-muted);
+}
+
+/* ==============================
+   Graph Container
+   ============================== */
+#graph-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+#ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+#graph-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: transparent;
+}
+
+/* ==============================
+   Preview Panel
+   ============================== */
+#preview-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 360px;
+  z-index: 200;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-color);
+  transform: translateX(100%);
+  pointer-events: none;
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+#preview-panel.open {
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+#close-preview {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 24px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px;
+  transition: color 0.2s;
+}
+
+#close-preview:hover {
+  color: var(--text-primary);
+}
+
+#preview-title {
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  padding-right: 24px;
+}
+
+#preview-image {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+#preview-image[src=""],
+#preview-image:not([src]) {
+  display: none;
+}
+
+#preview-extract {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+#preview-link {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-color);
+  transition: color 0.2s;
+}
+
+#preview-link:hover {
+  color: var(--text-primary);
+}
+
+/* ==============================
+   Status Bar
+   ============================== */
+#status-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  padding: 6px 16px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* ==============================
+   SVG Graph Elements
+   ============================== */
+.node-path {
+  fill: var(--node-path);
+  cursor: pointer;
+}
+
+.node-neighbor {
+  fill: var(--node-neighbor);
+  cursor: pointer;
+}
+
+.edge-path {
+  stroke: var(--edge-path);
+  stroke-width: 1.5;
+}
+
+.edge-neighbor {
+  stroke: var(--edge-neighbor);
+  stroke-width: 0.5;
+}
+
+.node-label {
+  fill: var(--text-secondary);
+  font-size: 11px;
+  font-family: var(--font-sans);
+  pointer-events: none;
+  user-select: none;
+}
+
+.node-label-path {
+  fill: var(--text-primary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.label-neighbor {
+  fill: var(--text-secondary);
+}
+
+/* ==============================
+   Loading State
+   ============================== */
+body.loading #find-btn {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { border-color: var(--text-muted); }
+  50% { border-color: var(--text-secondary); }
+}

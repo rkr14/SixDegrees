@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wikipedia Path Finder</title>
+  <meta name="description" content="Find the shortest path between any two Wikipedia articles">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Search bar: floating at top center -->
+  <header id="search-bar">
+    <div class="search-group">
+      <label for="source-input">From</label>
+      <div class="input-wrapper">
+        <input type="text" id="source-input" placeholder="Source article" autocomplete="off" spellcheck="false">
+        <ul id="source-suggestions" class="suggestions" hidden></ul>
+      </div>
+    </div>
+    <span class="separator" aria-hidden="true">&rarr;</span>
+    <div class="search-group">
+      <label for="target-input">To</label>
+      <div class="input-wrapper">
+        <input type="text" id="target-input" placeholder="Target article" autocomplete="off" spellcheck="false">
+        <ul id="target-suggestions" class="suggestions" hidden></ul>
+      </div>
+    </div>
+    <button id="find-btn" type="button">Find Path</button>
+  </header>
+
+  <!-- Path result info bar -->
+  <div id="path-info" hidden>
+    <span id="path-distance"></span>
+    <span class="dot-sep">&middot;</span>
+    <span id="path-time"></span>
+  </div>
+
+  <!-- Full-viewport graph canvas -->
+  <main id="graph-container">
+    <canvas id="ambient-canvas"></canvas>
+    <svg id="graph-svg"></svg>
+  </main>
+
+  <!-- Side panel for article preview -->
+  <aside id="preview-panel">
+    <button id="close-preview" type="button" aria-label="Close preview">&times;</button>
+    <div id="preview-content">
+      <h2 id="preview-title"></h2>
+      <img id="preview-image" alt="" loading="lazy">
+      <p id="preview-extract"></p>
+      <a id="preview-link" target="_blank" rel="noopener noreferrer">Read on Wikipedia</a>
+    </div>
+  </aside>
+
+  <!-- Status bar at bottom -->
+  <footer id="status-bar">
+    <span id="status-text">Ready</span>
+  </footer>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="/js/preview.js"></script>
+  <script src="/js/graph.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
