@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: wikisolver-api
+    ports:
+      - "8000:8000"
+    environment:
+      - WIKISOLVER_REDIS_URL=redis://redis:6379
+      - WIKISOLVER_GRAPH_EDGE_FILE=/data/edges.tsv
+      - WIKISOLVER_GRAPH_TITLE_FILE=/data/titles.tsv
+      - WIKISOLVER_CACHE_TTL=3600
+      - WIKISOLVER_THREAD_POOL_SIZE=8
+    volumes:
+      - ./data:/data:ro
+      - ./benchmarks_report.json:/app/benchmarks_report.json
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 16G
+
+  redis:
+    image: redis:7-alpine
+    container_name: wikisolver-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 512mb --maxmemory-policy allkeys-lru
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+    driver: local
